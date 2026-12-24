@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Day01 | [初识 Python](./Day01-20/Day01-初识Python/README.md) | 已完成 |
 | Day02 | [第一个 Python 程序](./Day01-20/Day02-第一个Python程序/README.md) | 已完成 |
-| Day03 | [Python 语言中的变量](./Day01-20/Day03-Python语言中的变量/README.md) | 未开始 |
+| Day03 | [Python 语言中的变量](./Day01-20/Day03-Python语言中的变量/README.md) | 已完成 |
 | Day04 | [Python 语言中的运算符](./Day01-20/Day04-Python语言中的运算符/README.md) | 未开始 |
 | Day05 | [分支结构](./Day01-20/Day05-分支结构/README.md) | 未开始 |
 | Day06 | [循环结构](./Day01-20/Day06-循环结构/README.md) | 未开始 |
