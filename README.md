@@ -12,16 +12,9 @@
 - 能独立编写出一个命令行程序
 - 独立维护一个 Github 仓库
 
-## 学习资料
 
-| 学习资料 | 学习内容 | 学习状态 |
+## 章节目录
+
+| 章节 | 学习内容 | 学习状态 |
 | --- | --- | --- |
-| [python-100-Days](https://github.com/jackfrued/Python-100-Days) | Python 基础 | 未开始 |
-
-## 学习进度
-- [ ] Python 基础
-  - [ ] 变量与数据类型
-  - [ ] 条件判断
-  - [ ] 循环结构
-  - [ ] 函数
-
+| Day01 | [初识 Python](./Day01-20/Day01-初识Python/README.md) | 未开始 |
