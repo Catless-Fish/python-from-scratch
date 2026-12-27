@@ -95,13 +95,25 @@ else:
     print(f'剩余{box % 6}个')
 ```
 
-[打开当前脚本 packing.py](./packing.py)
-
 > **第 2 题批注 · 9/15**
 >
 > 整除和求余 3/6，双分支 3/6，输出 3/3。10 组通过 4 组。
 >
 > `box` 表示满盒数。14 个鸡蛋装满 2 盒，恰好也剩 2 个，所以样例看不出问题。换成 12 个，预期「正好装完」，实际却是「剩余2个」。请用鸡蛋总数求余，把余数保存一次，供判断和输出共用。
+
+### 我的第二次作答
+
+```python
+number = int(input())
+box = number // 6
+print(f'装满{box}盒')
+if number % 6 == 0:
+    print('正好装完')
+else:
+    print(f'剩余{number % 6}个')
+```
+
+[打开当前脚本 packing.py](./packing.py)
 
 > **第 2 题复审 · 15/15**　10 组全部通过。已改为对鸡蛋总数求余。输入 12 时正好装完，输入 13 时剩余 1 个。
 
@@ -242,15 +254,49 @@ match drink:
         total = cup * 12
 ```
 
-[打开当前脚本 drink.py](./drink.py)
-
 > **第 5 题批注 · 7/15**
 >
 > 编号转换与匹配 3/4，同价合并 3/3，未知编号 0/4，金额与格式 1/4。5 组均在第 2 行中断，得分来自已写出的编号、匹配和计价逻辑。
 >
 > 输入 2 和 3，预期「应付18.00元」。`int(input)` 把函数本身交给了 `int`，触发 `TypeError`。对照第一行检查调用括号。还要补上 `case _` 和有效订单的总价输出。用编号 9 验证只打印「没有这款饮品」，避免使用尚未赋值的 `total`。
 
+### 我的第二次作答
+
+```python
+drink = int(input())
+cup = int(input())
+match drink:
+    case 1 | 2:
+        total = cup * 6
+    case 3:
+        total = cup * 8
+    case 4:
+        total = cup * 12
+print(f'应付{total:.2f}元')
+```
+
 > **第 5 题复审 · 11/15**　编号转换与匹配 4/4，同价合并 3/3，未知编号 0/4，金额与格式 4/4。4 个有效编号都通过。输入编号 9、杯数 2 时，应只打印「没有这款饮品」，实际因 `total` 未定义触发 `NameError`。补上 `case _` 后，还要确保只有有效订单才执行金额输出。
+
+### 我的第三次作答
+
+```python
+drink = int(input())
+cup = int(input())
+match drink:
+    case 1 | 2:
+        total = cup * 6
+        print(f'应付{total:.2f}元')
+    case 3:
+        total = cup * 8
+        print(f'应付{total:.2f}元')
+    case 4:
+        total = cup * 12
+        print(f'应付{total:.2f}元')
+    case _:
+        print('没有这款饮品')
+```
+
+[打开当前脚本 drink.py](./drink.py)
 
 > **第 5 题第二次复审 · 15/15**　编号 1 至 4 的金额及格式均正确。输入 −1、0、5、9 时都只打印「没有这款饮品」。把金额输出放入各有效分支后，只有已赋值的 `total` 才会被读取。
 
@@ -304,12 +350,31 @@ else:
     print('剩余{ticket - num}')
 ```
 
-[打开当前脚本 cinema.py](./cinema.py)
-
 > **第 6 题批注 · 18/25**
 >
 > 余票判断 6/6，嵌套与优惠 8/8，金额计算和余票更新 3/7，输出与可读性 1/4。6 组通过 2 组，均为余票不足的情况。
 >
 > 输入 8、2、1，预期「应付50.00元」「剩余6张」，实际打印「应付{total:.2f}」「剩余{ticket - num}」。两行字符串前缺少 `f`，也缺少单位。请在出票成功时用 `-=` 更新余票，再打印更新后的变量，注意别重复扣票。
+
+### 我的第二次作答
+
+```python
+ticket = int(input())
+num = int(input())
+is_student = int(input())
+if num > ticket:
+    print(f'余票不足')
+else:
+    if is_student == 1 or num >= 3:
+        price = 25
+    else:
+        price = 35
+    total = price * num
+    print(f'应付{total:.2f}元')
+    ticket -= num
+    print(f'剩余{ticket}张')
+```
+
+[打开当前脚本 cinema.py](./cinema.py)
 
 > **第 6 题复审 · 25/25**　6 组全部通过。出票成功时用 `ticket -= num` 更新了余票。输入 2、2、0 时输出「应付70.00元」「剩余0张」，超过余票时只输出「余票不足」。
