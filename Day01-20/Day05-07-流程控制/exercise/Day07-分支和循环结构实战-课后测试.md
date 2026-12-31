@@ -4,6 +4,12 @@
 
 每次运行处理一组数据，按顺序每行输入一个值。样例用「、」分隔各次输入，实际输入时不打顿号。输入提示语自定，样例只列结果。先预测「再试」里的边界情况，再运行核对。只用 Day01–07 学过的知识即可。
 
+> **首次批改 · 90/100**　6 题全部批改。按分项标准计分，38 组中有 17 组完整输出符合要求。第 3、4、6 题需要订正判断或变量位置，第 5 题只需调整金额显示。第 6 题使用固定骰子点数复测。
+
+> **第一次订正 · 99/100**　全卷复测，31/38 组完整输出通过。第 3、4、6 题已订正。第 1、2、5 题代码未变，沿用原评分。第 5 题仍需将金额显示为两位小数。
+
+> **第二次订正 · 100/100**　本轮只复测第 5 题，7 组全部通过。其余 5 题沿用上轮成绩，共 82 分。
+
 ## 第 1 题　筛选仓库编号（12 分）
 
 **文件**　`warehouse_codes.py`
@@ -26,6 +32,30 @@
 
 **评分**　遍历边界 2 分，数位拆分 4 分，组合条件 3 分，计数和输出 3 分。
 
+### 我的首次作答
+
+```python
+start = int(input())
+end = int(input())
+count = 0
+for i in range(start, end+1):
+    ones = i % 10
+    tens = i // 10 % 10
+    hundreds = i // 100
+    if hundreds == ones and tens % 2 == 0:
+        print(i)
+        count += 1
+print(f'共{count}个')
+```
+
+> **第 1 题批注 · 12/12**
+>
+> 遍历边界 2/2，数位拆分 4/4，组合条件 3/3，计数和输出 3/3。
+>
+> 6/6 组通过。101～131 正确输出 101、121 和「共2个」。202～202 能保留唯一的编号，110～119 只输出「共0个」。
+
+[打开当前脚本 warehouse_codes.py](./warehouse_codes.py)
+
 ## 第 2 题　温室育苗记录（14 分）
 
 **文件**　`seedlings.py`
@@ -44,6 +74,30 @@
 **再试**　分别输入 1、2、3 和 20，注意第一天和最后一天有没有被计入。
 
 **评分**　初始值及项数 3 分，递推与多重赋值 5 分，累计数量 4 分，输出格式 2 分。
+
+### 我的首次作答
+
+```python
+a = 2
+b = 3
+n = int(input())
+sum = a
+print(a, end = ' ')
+for i in range(1, n):
+    a, b = b, a + b
+    print(a, end = ' ')
+    sum += a
+print()
+print(f'累计{sum}株')
+```
+
+> **第 2 题批注 · 14/14**
+>
+> 初始值及项数 3/3，递推与多重赋值 5/5，累计数量 4/4，输出格式 2/2。
+>
+> 5/5 组通过。输入 1 时只打印 2，累计 2 株。输入 5 时输出 2、3、5、8、13，累计 31 株。先处理第一天，再循环剩余天数，边界正确。命名建议：用 total 代替 sum，避免遮蔽内置函数。
+
+[打开当前脚本 seedlings.py](./seedlings.py)
 
 ## 第 3 题　区间素数统计（16 分）
 
@@ -64,6 +118,70 @@
 **再试**　分别检查 1～2、4～5、24～25、47～49、97～97。特别注意一个合数后面紧接着素数的情况。
 
 **评分**　区间和 1 的处理 3 分，标志重置 3 分，因数范围与提前退出 5 分，个数和总和 3 分，输出 2 分。
+
+### 我的首次作答
+
+```python
+is_prime = True
+start = int(input())
+end = int(input())
+count = 0
+sum = 0
+
+for i in range(start, end+1):
+    for j in range(2, int(i ** 0.5) + 1):
+        if i % j == 0:
+            is_prime = False
+            break
+    if is_prime == True:
+        count += 1
+        sum += i
+        print(i)
+    
+    
+    is_prime = True
+
+print(f'共{count}个，和为{sum}')
+```
+
+> **第 3 题批注 · 14/16**
+>
+> 区间和 1 的处理 1/3，标志重置 3/3，因数范围与提前退出 5/5，个数和总和 3/3，输出 2/2。
+>
+> 6/8 组通过。输入 1、2，预期只打印 2，统计「共1个，和为2」。实际多打印了 1，统计「共2个，和为3」。输入 1、1 也有同样问题。1 和 2 都会让内层循环执行零次，标志都保持为真，但 1 不符合素数定义。先处理候选数的下界。
+
+### 我的第二次作答
+
+```python
+is_prime = True
+start = int(input())
+end = int(input())
+count = 0
+sum = 0
+
+for i in range(start, end+1):
+    for j in range(2, int(i ** 0.5) + 1):
+        if i % j == 0:
+            is_prime = False
+            break
+    if is_prime == True and i != 1:
+        count += 1
+        sum += i
+        print(i)
+    
+    
+    is_prime = True
+
+print(f'共{count}个，和为{sum}')
+```
+
+> **第 3 题复审 · 16/16**
+>
+> 区间和 1 的处理 3/3，标志重置 3/3，因数范围与提前退出 5/5，个数和总和 3/3，输出 2/2。
+>
+> 8/8 组通过。排除 1 后，输入 1、1 只输出「共0个，和为0」，输入 1、2 只统计 2。
+
+[打开当前脚本 prime_report.py](./prime_report.py)
 
 ## 第 4 题　文具采购方案（18 分）
 
@@ -87,6 +205,60 @@
 **再试**　总件数固定为 5，预算分别用 5、6、25、27 元。检查有没有漏掉数量为 0 的方案或打印负数。
 
 **评分**　双层循环与范围 4 分，第三种数量及非负检查 4 分，精确计价和跳过无效组合 5 分，顺序与去重 3 分，计数和格式 2 分。
+
+### 我的首次作答
+
+```python
+buy = int(input())
+money = int(input())
+is_valid = False
+count = 0
+
+for x in range(0, money // 5 + 1):
+    for y in range(0, money // 3 + 1):
+        z = buy - x - y
+        if x * 5 + y * 3 + z != money:
+            continue
+        else:
+            print(f'笔记本{x}本，签字笔{y}支，橡皮{z}块')
+            count += 1
+
+print(f'共{count}钟')
+```
+
+> **第 4 题批注 · 15/18**
+>
+> 双层循环与范围 4/4，第三种数量及非负检查 2/4，精确计价和跳过无效组合 5/5，顺序与去重 3/3，计数和格式 1/2。
+>
+> 完整输出 0/7 组通过，5 组方案本身正确。买 5 件、预算 25 元时只能买 5 本笔记本，实际却有 5 种方案，其中一组是 1 本、8 支、−4 块。金额相等也要排除负数。预算 27 元时应无解。另把末行的「钟」改为「种」。
+
+### 我的第二次作答
+
+```python
+buy = int(input())
+money = int(input())
+is_valid = False
+count = 0
+
+for x in range(0, money // 5 + 1):
+    for y in range(0, money // 3 + 1):
+        z = buy - x - y
+        if x * 5 + y * 3 + z != money or z < 0:
+            continue
+        else:
+            print(f'笔记本{x}本，签字笔{y}支，橡皮{z}块')
+            count += 1
+
+print(f'共{count}种')
+```
+
+> **第 4 题复审 · 18/18**
+>
+> 双层循环与范围 4/4，第三种数量及非负检查 4/4，精确计价和跳过无效组合 5/5，顺序与去重 3/3，计数和格式 2/2。
+>
+> 7/7 组通过。买 5 件、预算 25 元时只剩买 5 本笔记本的方案，预算 27 元时输出「共0种」。负数和计数单位均已修正。
+
+[打开当前脚本 stationery.py](./stationery.py)
 
 ## 第 5 题　打印店结账（18 分）
 
@@ -120,6 +292,82 @@
 
 **评分**　编号匹配 4 分，输入顺序与退出 4 分，无效记录处理 4 分，计数与计费 4 分，输出 2 分。
 
+### 我的首次作答
+
+```python
+valid = 0
+sum = 0
+while True:
+    num = int(input())
+    match num:
+        case 1:
+            page = int(input())
+            if page <= 0:
+                print('页数无效')
+                continue
+            sum += 0.2 * page
+            valid += 1
+        case 2:
+            page = int(input())
+            if page <= 0:
+                print('页数无效')
+                continue
+            sum += 1.5 * page
+            valid += 1
+        case 0:
+            break
+        case _:
+            print('编号无效')
+
+print(f'有效{valid}笔')
+print(f'应付{sum}元')
+```
+
+> **第 5 题批注 · 17/18**
+>
+> 编号匹配 4/4，输入顺序与退出 4/4，无效记录处理 4/4，计数与计费 4/4，输出 1/2。
+>
+> 7 组的输入处理和计费逻辑都正确，完整输出 0/7。样例第一个 0 触发「页数无效」，最后一个 0 结账，正确统计了 2 笔。实际「应付5.5元」，预期「应付5.50元」。输入 1、3、0 时还会出现 0.6000000000000001。用 f-string 的 .2f 控制显示即可。
+
+### 我的第二次作答
+
+```python
+valid = 0
+sum = 0
+while True:
+    num = int(input())
+    match num:
+        case 1:
+            page = int(input())
+            if page <= 0:
+                print('页数无效')
+                continue
+            sum += 0.2 * page
+            valid += 1
+        case 2:
+            page = int(input())
+            if page <= 0:
+                print('页数无效')
+                continue
+            sum += 1.5 * page
+            valid += 1
+        case 0:
+            break
+        case _:
+            print('编号无效')
+
+print(f'有效{valid}笔')
+print(f'应付{sum:.2f}元')
+```
+
+> **第 5 题复审 · 18/18**
+>
+> 编号匹配 4/4，输入顺序与退出 4/4，无效记录处理 4/4，计数与计费 4/4，输出 2/2。
+>
+> 7/7 组通过。使用 `:.2f` 后，样例输出「有效2笔」「应付5.50元」。直接结账显示 0.00 元，黑白打印 3 页显示 0.60 元，均符合预期。
+
+[打开当前脚本 print_bill.py](./print_bill.py)
+
 ## 第 6 题　三轮投骰挑战（22 分）
 
 **文件**　`dice_rounds.py`
@@ -152,3 +400,81 @@
 **再试**　调试时可以暂时让每次投掷固定得到 4。先输入三个 4，再重新运行并输入三个 5，对比两次的投掷总数和得分。交卷前恢复随机投掷。
 
 **评分**　目标校验与重新输入 4 分，随机范围和生成位置 3 分，三轮控制与每轮重置 5 分，提前结束与第三次判定 5 分，总分和输出 5 分。
+
+### 我的首次作答
+
+```python
+import random
+round = 0
+while round < 3:
+    goal = int(input())
+    if goal < 1 or goal > 6:
+        print('目标无效')
+        continue
+    else:
+        round += 1
+        count = 0
+        score = 0
+        is_goal = False
+        while count < 3:
+            count += 1
+            num = random.randrange(1, 7)
+            print(f'掷出{num}点')
+            if num == goal:
+                print(f'第{round}轮命中')
+                score += 1
+                is_goal = True
+                break
+        if is_goal == False:
+            print(f'第{round}轮未命中')
+    print(f'总分{score}分')
+        
+        
+```
+
+> **第 6 题批注 · 18/22**
+>
+> 目标校验与重新输入 4/4，随机范围和生成位置 3/3，三轮控制与每轮重置 5/5，提前结束与第三次判定 5/5，总分和输出 1/5。
+>
+> 固定骰子点数后，5 组的每轮命中判断均正确，完整输出 0/5。三个目标都是 4，每次都掷出 4 时，应只在最后打印「总分3分」，实际每轮都打印「总分1分」。score 在每轮开头被清零，最终输出也在外层循环内。把整场只做一次的事情和每轮要做的事情分开。
+
+### 我的第二次作答
+
+```python
+import random
+round = 0
+score = 0
+
+while round < 3:
+    goal = int(input())
+    if goal < 1 or goal > 6:
+        print('目标无效')
+        continue
+    else:
+        round += 1
+        count = 0
+        is_goal = False
+        while count < 3:
+            count += 1
+            num = random.randrange(1, 7)
+            print(f'掷出{num}点')
+            if num == goal:
+                print(f'第{round}轮命中')
+                score += 1
+                is_goal = True
+                break
+        if is_goal == False:
+            print(f'第{round}轮未命中')
+
+print(f'总分{score}分')
+        
+        
+```
+
+> **第 6 题复审 · 22/22**
+>
+> 目标校验与重新输入 4/4，随机范围和生成位置 3/3，三轮控制与每轮重置 5/5，提前结束与第三次判定 5/5，总分和输出 5/5。
+>
+> 固定点数后 5/5 组通过。总分在循环前清零、循环后打印，三轮都命中时只打印一次「总分3分」。题目样例也正确得到 2 分。
+
+[打开当前脚本 dice_rounds.py](./dice_rounds.py)
