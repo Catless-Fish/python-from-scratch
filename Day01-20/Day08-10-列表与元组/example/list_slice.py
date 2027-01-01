@@ -1,0 +1,16 @@
+nums = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+print(nums[:4])
+print(nums[-3:])
+print(nums[2:6])
+print(nums[4:])
+print(nums[:-1])
+print(nums[1:-1])
+print(nums[:])
+
+print(nums[::2])
+print(nums[1::2])
+print(nums[::3])
+print(nums[::-1])
+print(nums[::-2])
+print(nums[7:1:-1])
+print(nums[-1:-6:-1])
